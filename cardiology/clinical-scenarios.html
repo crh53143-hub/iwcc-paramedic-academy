@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cardiology Clinical Scenario Simulator | IWCC Paramedic Academy</title>
+
+<style>
+:root {
+    --navy: #102b4c;
+    --gold: #e7b448;
+    --background: #f3f6fa;
+    --text: #172b42;
+    --green: #176747;
+    --red: #a12e2e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    background: var(--navy);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom: 5px solid var(--gold);
+}
+
+header h1 {
+    margin: 0;
+}
+
+main {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 0 15px 50px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+h2, h3 {
+    color: var(--navy);
+}
+
+button {
+    background: var(--navy);
+    color: white;
+    border: 2px solid var(--navy);
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin: 6px 4px 6px 0;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: .9;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.gold {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy);
+}
+
+.secondary {
+    background: white;
+    color: var(--navy);
+}
+
+.choice {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #f7f9fc;
+    color: var(--text);
+    border: 2px solid #d7e0ea;
+    margin: 10px 0;
+    font-weight: normal;
+}
+
+.choice.selected {
+    border-color: #bd891f;
+    background: #fff5dc;
+}
+
+.choice.correct {
+    border-color: var(--green);
+    background: #e4f5ed;
+}
+
+.choice.incorrect {
+    border-color: var(--red);
+    background: #fbe8e8;
+}
+
+.feedback {
+    background: #fff8e6;
+    border-left: 5px solid var(--gold);
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.hidden {
+    display: none;
+}
+
+.progress {
+    background: #e3eaf2;
+    border-radius: 20px;
+    height: 12px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+#progressBar {
+    height: 100%;
+    background: var(--gold);
+    width: 0;
+    transition: width .3s;
+}
+
+.case-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+}
+
+.case-button {
+    min-height: 110px;
+    background: white;
+    color: var(--navy);
+    border: 2px solid #d7e0ea;
+    text-align: left;
+}
+
+.score {
+    font-size: 36px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.review-item {
+    border: 1px solid #d7e0ea;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 12px 0;
+}
+
+.review-item.correct {
+    border-left: 5px solid var(--green);
+}
+
+.review-item.incorrect {
+    border-left: 5px solid var(--red);
+}
+
+.notice {
+    background: #fff8e6;
+    border-left: 5px solid var(--gold);
+    padding: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+}
+
+a {
+    color: #155c96;
+}
+
+@media(max-width: 600px) {
+    .card {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Cardiology Clinical Scenario Simulator</h1>
+    <p>IWCC Paramedic Academy</p>
+    <p>Five Progressive EMS Clinical Encounters</p>
+</header>
+
+<main>
+
+<section class="card">
+    <h2>Welcome to the Simulator</h2>
+
+    <p>
+        Apply your cardiology knowledge to realistic,
+        progressive EMS patient encounters.
+    </p>
+
+    <ul>
+        <li>5 clinical scenarios</li>
+        <li>15 clinical decisions</li>
+        <li>Four answer choices per decision</li>
+        <li>Immediate clinical feedback</li>
+        <li>Automatic scoring</li>
+        <li>80% mastery target</li>
+        <li>Complete answer review</li>
+    </ul>
+
+    <div class="notice">
+        <strong>Educational Disclaimer:</strong>
+        These are fictional, simplified training scenarios.
+        Follow current resuscitation guidelines, local EMS
+        protocols, medical direction, and patient-specific
+        assessment during actual patient care.
+    </div>
+</section>
+
+<section id="menu" class="card">
+    <h2>Select a Clinical Scenario</h2>
+
+    <div id="caseMenu" class="case-grid"></div>
+
+    <br>
+
+    <button class="gold" onclick="startAll()">
+        Start Complete Five-Case Assessment
+    </button>
+</section>
+
+<section id="simulation" class="card hidden">
+
+    <p id="caseCounter"></p>
+
+    <h2 id="caseTitle"></h2>
+
+    <p id="caseIntroduction"></p>
+
+    <div class="progress">
+        <div id="progressBar"></div>
+    </div>
+
+    <h3 id="questionText"></h3>
+
+    <div id="answerChoices"></div>
+
+    <div id="feedbackBox" class="feedback hidden"></div>
+
+    <button id="submitButton" onclick="submitAnswer()">
+        Submit Decision
+    </button>
+
+    <button
+        id="continueButton"
+        class="gold hidden"
+        onclick="nextDecision()">
+        Continue Encounter
+    </button>
+
+    <button class="secondary" onclick="showMenu()">
+        Return to Case Menu
+    </button>
+
+</section>
+
+<section id="results" class="card hidden">
+
+    <h2>Clinical Simulation Debrief</h2>
+
+    <div id="finalScore" class="score"></div>
+
+    <p id="resultMessage"></p>
+
+    <h3>Decision Review</h3>
+
+    <div id="answerReview"></div>
+
+    <button onclick="startAll()">
+        Retake Complete Assessment
+    </button>
+
+    <button class="secondary" onclick="showMenu()">
+        Return to Case Menu
+    </button>
+
+    <button class="secondary" onclick="window.print()">
+        Print Results
+    </button>
+
+</section>
+
+<section class="card">
+    <h2>Clinical Learning Objectives</h2>
+
