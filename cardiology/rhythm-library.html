@@ -69,7 +69,28 @@ function next(){if(at<questions.length-1){at++;showQuestion()}}
 function prev(){if(at>0&&mode!=='advanced'){at--;showQuestion()}}
 function loadHistory(){try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch{return []}}
 function saveHistory(item){try{const h=loadHistory();h.push(item);localStorage.setItem(storageKey,JSON.stringify(h.slice(-30)))}catch{}}
-function submitQuiz(auto=false){stopTimer();const missing=answers.filter(x=>x===null).length;if(!auto&&missing&&!confirm(`${missing} unanswered question(s) will count as incorrect. Submit anyway?`)){at=answers.findIndex(x=>x===null);showQuestion();return}let score=0;const wrong=[];const review=$('review');review.replaceChildren();questions.forEach((q,i)=>{const good=answers[i]===q.id;if(good)score++;else wrong.push(q.category);const box=document.createElement('div');box.className='review'+(good?' correct':'');const h=document.createElement('h3');h.textContent=`${i+1}. ${good?'Correct':'Incorrect'}: ${q.name}`;const p=document.createElement('p');p.textContent='Your answer: '+(answers[i]===null?'Unanswered':data.find(r=>r.id===answers[i]).name);const f=document.createElement('p');f.textContent='Key features: '+q.features;box.append(h,p,f);review.append(box)});const pct=Math.round(score/questions.length*100);$('score').textContent=`${score}/${questions.length} (${pct}%) - ${pct>=80?'PASS':'REVIEW RECOMMENDED'}`;const categories=[...new Set(wrong)];$('remediation').textContent=categories.length?'Recommended review: '+categories.join(', ')+'.':'Excellent. No missed rhythm categories.';saveHistory({date:new Date().toISOString(),mode,score,total:questions.length,percent:pct});$('quiz').hidden=true;$('results').hidden=false;renderDashboard();$('practice').scrollIntoView({behavior:'smooth'})}
+function submitQuiz(auto=false){stopTimer();const missing=answers.filter(x=>x===null).length;if(!auto&&missing&&!confirm(`${missing} unanswered question(s) will count as incorrect. Submit anyway?`)){at=answers.findIndex(x=>x===null);showQuestion();return}let score=0;const wrong=[];const review=$('review');review.replaceChildren();questions.forEach((q,i)=>{const good=answers[i]===q.id;if(good)score++;else wrong.push(q.category);const box=document.createElement('div');box.className='review'+(good?' correct':'');const h=document.createElement('h3');h.textContent=`${i+1}. ${good?'Correct':'Incorrect'}: ${q.name}`;const p=document.createElement('p');p.textContent='Your answer: '+(answers[i]===null?'Unanswered':data.find(r=>r.id===answers[i]).name);const f=document.createElement('p');f.textContent='Key features: '+q.features;box.append(h,p,f);review.append(box)});const pct=Math.round(score/questions.length*100);// Save Rhythm Trainer score for the Progress Dashboard
+try {
+    const sharedKey = "iwccCardiologyScores";
+
+    const sharedScores = JSON.parse(
+        localStorage.getItem(sharedKey) || "{}"
+    );
+
+    sharedScores.rhythm = {
+        score: pct,
+        mode: mode,
+        date: new Date().toISOString()
+    };
+
+    localStorage.setItem(
+        sharedKey,
+        JSON.stringify(sharedScores)
+    );
+
+} catch (error) {
+    console.warn("Unable to save Rhythm Trainer score.", error);
+}$('score').textContent=`${score}/${questions.length} (${pct}%) - ${pct>=80?'PASS':'REVIEW RECOMMENDED'}`;const categories=[...new Set(wrong)];$('remediation').textContent=categories.length?'Recommended review: '+categories.join(', ')+'.':'Excellent. No missed rhythm categories.';saveHistory({date:new Date().toISOString(),mode,score,total:questions.length,percent:pct});$('quiz').hidden=true;$('results').hidden=false;renderDashboard();$('practice').scrollIntoView({behavior:'smooth'})}
 function renderDashboard(){const history=loadHistory(),target=$('metrics');target.replaceChildren();const values=[['Attempts',String(history.length)],['Best Score',history.length?Math.max(...history.map(h=>h.percent))+'%':'Not yet'],['Latest Score',history.length?history[history.length-1].percent+'%':'Not yet'],['Latest Mode',history.length?history[history.length-1].mode:'Not yet']];for(const [label,value] of values){const d=document.createElement('div');d.className='metric';const h=document.createElement('span');h.textContent=label;const s=document.createElement('strong');s.textContent=value;d.append(h,s);target.append(d)}}
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.mode)));$('prev').addEventListener('click',prev);$('next').addEventListener('click',next);$('submit').addEventListener('click',()=>submitQuiz(false));$('again').addEventListener('click',()=>{stopTimer();$('results').hidden=true;$('modes').hidden=false;$('practice').scrollIntoView({behavior:'smooth'})});$('print').addEventListener('click',()=>window.print());$('clear').addEventListener('click',()=>{if(confirm('Clear all saved practice scores from this browser?')){try{localStorage.removeItem(storageKey)}catch{}renderDashboard()}});renderDashboard();
 </script>
