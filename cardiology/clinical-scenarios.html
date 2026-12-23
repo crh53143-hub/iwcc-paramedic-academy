@@ -935,6 +935,7 @@ function finishSimulation() {
 
     const percentage =
         Math.round((correctCount / total) * 100);
+    saveCardiologyScore("scenarios", percentage);
 
     element("finalScore").textContent =
         correctCount + " / " + total +
@@ -985,7 +986,34 @@ function finishSimulation() {
         review.appendChild(div);
     });
 }
+function saveCardiologyScore(assessment, percentage) {
 
+    const storageKey = "iwccCardiologyScores";
+
+    let scores = {};
+
+    try {
+        scores = JSON.parse(
+            localStorage.getItem(storageKey)
+        ) || {};
+    } catch (error) {
+        scores = {};
+    }
+
+    scores[assessment] = {
+        score: Math.round(percentage),
+        date: new Date().toISOString()
+    };
+
+    try {
+        localStorage.setItem(
+            storageKey,
+            JSON.stringify(scores)
+        );
+    } catch (error) {
+        console.warn("Score could not be saved.", error);
+    }
+}
 buildMenu();
 
 </script>
