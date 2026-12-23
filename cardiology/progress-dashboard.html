@@ -11,6 +11,30 @@
 <script>
 'use strict';
 const KEY='iwccCardiologyDashboardV1';
+  const SHARED_SCORE_KEY = "iwccCardiologyScores";
+
+function getSharedScenarioScore() {
+    try {
+        const scores = JSON.parse(
+            localStorage.getItem(SHARED_SCORE_KEY) || "{}"
+        );
+
+        const result = scores.scenarios;
+
+        if (
+            result &&
+            Number.isFinite(result.score) &&
+            result.score >= 0 &&
+            result.score <= 100
+        ) {
+            return result.score;
+        }
+    } catch (error) {
+        console.warn("Unable to read simulator score.", error);
+    }
+
+    return null;
+}
 const lessons=[['Cardiac Anatomy & Physiology','cardiac-ap.html'],['ECG Basics','ecg-basics.html'],['Sinus Rhythms','sinus-rhythms.html'],['Atrial Rhythms','atrial-rhythms.html'],['Junctional Rhythms','junctional-rhythms.html'],['AV Blocks','av-blocks.html'],['Ventricular Rhythms','ventricular-rhythms.html'],['12-Lead ECG Interpretation','twelve-lead-ecg.html'],['Acute Coronary Syndromes','acute-coronary-syndromes.html']];
 const assessments=[['Rhythm Recognition Trainer','rhythm-library.html'],['STEMI Recognition Trainer','stemi-trainer.html'],['Clinical Scenario Simulator','clinical-scenarios.html'],['50-Question Cardiology Final','final-exam.html']];
 let state={lessons:{},scores:{},updated:null};
@@ -18,6 +42,11 @@ try{let v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object
 const $=id=>document.getElementById(id);
 function persist(){state.updated=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(state));$('saved').textContent='Saved on this device: '+new Date(state.updated).toLocaleString()}catch(e){$('saved').textContent='Browser storage unavailable. Export your progress to preserve it.'}}
 function draw(){let root=$('lessons');root.replaceChildren();lessons.forEach(([name,link],i)=>{let row=document.createElement('div');row.className='item row';let left=document.createElement('div');let label=document.createElement('label');let check=document.createElement('input');check.type='checkbox';check.checked=!!state.lessons[i];check.onchange=()=>{state.lessons[i]=check.checked;persist();update()};label.append(check,document.createTextNode(' '+name));left.append(label);let a=document.createElement('a');a.href=link;a.textContent='Open lesson →';row.append(left,a);root.append(row)});
+const scenarioScore = getSharedScenarioScore();
+
+if (scenarioScore !== null) {
+    state.scores[2] = scenarioScore;
+}
 root=$('assessments');root.replaceChildren();assessments.forEach(([name,link],i)=>{let row=document.createElement('div');row.className='item';let heading=document.createElement('div');heading.className='row';let strong=document.createElement('strong');strong.textContent=name;let a=document.createElement('a');a.href=link;a.textContent='Open activity →';heading.append(strong,a);let entry=document.createElement('div');entry.className='entry';let label=document.createElement('label');label.textContent='Latest score (%) ';let input=document.createElement('input');input.type='number';input.min='0';input.max='100';input.step='1';input.placeholder='0–100';input.value=Number.isFinite(state.scores[i])?state.scores[i]:'';input.setAttribute('aria-label',name+' score percentage');input.onchange=()=>{let raw=input.value.trim();if(raw===''){delete state.scores[i]}else{let v=Number(raw);if(!Number.isFinite(v)||v<0||v>100){alert('Enter a percentage between 0 and 100.');input.value=Number.isFinite(state.scores[i])?state.scores[i]:'';return}state.scores[i]=v}persist();update()};label.append(input);entry.append(label);let status=document.createElement('span');status.id='status'+i;row.append(heading,entry,status);root.append(row)}) ;update()}
 function update(){let done=lessons.filter((_,i)=>state.lessons[i]).length;let scores=assessments.map((_,i)=>state.scores[i]).filter(Number.isFinite);let pass=scores.filter(x=>x>=80).length;$('done').textContent=done+' / '+lessons.length;$('passed').textContent=pass+' / '+assessments.length;$('average').textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+'%':'Not recorded';$('overallBar').style.width=((done+pass)/(lessons.length+assessments.length)*100)+'%';assessments.forEach((_,i)=>{let el=$('status'+i),v=state.scores[i];el.className='status '+(Number.isFinite(v)&&v>=80?'good':'pending');el.textContent=Number.isFinite(v)?(v>=80?'Practice target met':'Review recommended'):'Not yet recorded'});let weak=assessments.findIndex((_,i)=>Number.isFinite(state.scores[i])&&state.scores[i]<80);let unscored=assessments.findIndex((_,i)=>!Number.isFinite(state.scores[i]));let undone=lessons.findIndex((_,i)=>!state.lessons[i]);$('recommendation').textContent=weak>=0?'Review '+assessments[weak][0]+' and retake the activity.':undone>=0?'Continue with '+lessons[undone][0]+'.':unscored>=0?'Complete '+assessments[unscored][0]+' and record your score.':'All tracked lessons and practice targets are complete. Continue periodic review.';$('saved').textContent=state.updated?'Saved on this device: '+new Date(state.updated).toLocaleString():'No saved progress yet.'}
 function exportProgress(){let blob=new Blob([JSON.stringify({format:KEY,...state},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='cardiology-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
