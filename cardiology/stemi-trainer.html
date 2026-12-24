@@ -47,7 +47,27 @@ function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Mat
 function start(){order=shuffle(cases);responses=Array(order.length).fill(null);at=0;$('intro').hidden=true;$('results').hidden=true;$('quiz').hidden=false;render();$('trainer').scrollIntoView({behavior:'smooth'})}
 function render(){const c=order[at];$('number').textContent=`Case ${at+1} of ${order.length}`;$('category').textContent=c.topic;$('scenario').textContent=c.scene;$('prompt').textContent=c.q;leadPanel('caseLeads',c.up,c.down);const target=$('options');target.replaceChildren();c.choices.forEach((choice,i)=>{const label=document.createElement('label');const input=document.createElement('input');input.type='radio';input.name='answer';input.value=i;input.checked=responses[at]===i;input.addEventListener('change',()=>{responses[at]=i;progress()});label.append(input,document.createTextNode(' '+String.fromCharCode(65+i)+'. '+choice));target.append(label)});$('prev').disabled=at===0;$('next').hidden=at===order.length-1;$('submit').hidden=at!==order.length-1;progress()}
 function progress(){const n=responses.filter(x=>x!==null).length;$('progress').textContent=`${n} of ${order.length} answered`;$('fill').style.width=`${100*n/order.length}%`;$('meter').setAttribute('aria-valuenow',String(n))}
-function submit(){const missing=responses.filter(x=>x===null).length;if(missing&&!confirm(`${missing} unanswered case(s) count as incorrect. Submit anyway?`)){at=responses.findIndex(x=>x===null);render();return}let correct=0;const wrong=[];const target=$('review');target.replaceChildren();order.forEach((c,i)=>{const good=responses[i]===c.answer;if(good)correct++;else wrong.push(c.topic);const box=document.createElement('div');box.className='review'+(good?' correct':'');const h=document.createElement('h3');h.textContent=`${i+1}. ${good?'Correct':'Incorrect'}: ${c.topic}`;const p=document.createElement('p');p.textContent=c.q;const selected=document.createElement('p');selected.textContent='Your answer: '+(responses[i]===null?'Unanswered':c.choices[responses[i]]);const answer=document.createElement('p');answer.textContent='Correct answer: '+c.choices[c.answer];const why=document.createElement('p');why.textContent='Explanation: '+c.why;box.append(h,p,selected,answer,why);target.append(box)});const pct=Math.round(correct/order.length*100);$('score').textContent=`${correct}/15 (${pct}%) - ${pct>=80?'PASS':'REVIEW RECOMMENDED'}`;$('focus').textContent=wrong.length?'Review: '+[...new Set(wrong)].join(', ')+'.':'Excellent: no missed categories.';$('quiz').hidden=true;$('results').hidden=false;$('trainer').scrollIntoView({behavior:'smooth'})}
+function submit(){const missing=responses.filter(x=>x===null).length;if(missing&&!confirm(`${missing} unanswered case(s) count as incorrect. Submit anyway?`)){at=responses.findIndex(x=>x===null);render();return}let correct=0;const wrong=[];const target=$('review');target.replaceChildren();order.forEach((c,i)=>{const good=responses[i]===c.answer;if(good)correct++;else wrong.push(c.topic);const box=document.createElement('div');box.className='review'+(good?' correct':'');const h=document.createElement('h3');h.textContent=`${i+1}. ${good?'Correct':'Incorrect'}: ${c.topic}`;const p=document.createElement('p');p.textContent=c.q;const selected=document.createElement('p');selected.textContent='Your answer: '+(responses[i]===null?'Unanswered':c.choices[responses[i]]);const answer=document.createElement('p');answer.textContent='Correct answer: '+c.choices[c.answer];const why=document.createElement('p');why.textContent='Explanation: '+c.why;box.append(h,p,selected,answer,why);target.append(box)});const pct=Math.round(correct/order.length*100);// Save STEMI Trainer score to shared dashboard storage
+try {
+    const sharedKey = "iwccCardiologyScores";
+
+    const sharedScores = JSON.parse(
+        localStorage.getItem(sharedKey) || "{}"
+    );
+
+    sharedScores.stemi = {
+        score: pct,
+        date: new Date().toISOString()
+    };
+
+    localStorage.setItem(
+        sharedKey,
+        JSON.stringify(sharedScores)
+    );
+
+} catch (error) {
+    console.warn("Unable to save STEMI score.", error);
+}$('score').textContent=`${correct}/15 (${pct}%) - ${pct>=80?'PASS':'REVIEW RECOMMENDED'}`;$('focus').textContent=wrong.length?'Review: '+[...new Set(wrong)].join(', ')+'.':'Excellent: no missed categories.';$('quiz').hidden=true;$('results').hidden=false;$('trainer').scrollIntoView({behavior:'smooth'})}
 $('start').addEventListener('click',start);$('prev').addEventListener('click',()=>{if(at>0){at--;render()}});$('next').addEventListener('click',()=>{if(at<order.length-1){at++;render()}});$('submit').addEventListener('click',submit);$('retake').addEventListener('click',start);$('print').addEventListener('click',()=>window.print());
 </script>
 </body>
