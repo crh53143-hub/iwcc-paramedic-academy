@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authentic 12-Lead ECG Trainer | Case 1 | IWCC Paramedic Academy</title>
+<style>
+:root{--navy:#092f58;--gold:#e7b448;--ink:#172b42;--bg:#f1f5fa;--green:#16633f;--red:#a12c2c}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}header{background:var(--navy);color:white;padding:30px 18px;text-align:center;border-bottom:5px solid var(--gold)}header h1{margin:0;font-size:clamp(1.6rem,4vw,2.4rem)}header p{margin:8px 0}main{max-width:1050px;margin:24px auto;padding:0 16px 50px}.card{background:white;border-radius:12px;padding:23px;margin:18px 0;box-shadow:0 3px 12px #0a294016}h2,h3{color:var(--navy)}.eyebrow{color:#795516;font-size:.85rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.notice{background:#fff7e3;border-left:5px solid var(--gold);padding:14px;border-radius:4px}.ecg{display:block;width:100%;height:auto;border:1px solid #cbd6e2;border-radius:7px;background:white}.imagebox{overflow-x:auto}.muted{color:#536578}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.badge{background:#eaf1f8;padding:5px 12px;border-radius:20px;font-weight:700}.progress{height:10px;background:#e4eaf2;border-radius:20px;overflow:hidden;margin:15px 0}.progress>div{background:var(--gold);height:100%;width:0;transition:width .2s}.option{display:block;width:100%;padding:13px;text-align:left;border:2px solid #d2dce7;border-radius:8px;background:#f8fafd;margin:9px 0;color:var(--ink);font:inherit;cursor:pointer}.option.selected{border-color:#b7851d;background:#fff4d8}.option.correct{border-color:var(--green);background:#e6f5ed}.option.incorrect{border-color:var(--red);background:#fdebec}.option:disabled{cursor:default;opacity:1}button.action{border:0;background:var(--navy);color:white;padding:12px 18px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}button.gold{background:var(--gold);color:var(--navy)}button.action:disabled{opacity:.45;cursor:not-allowed}.feedback{padding:14px;background:#fff8e8;border-left:5px solid var(--gold);margin:14px 0}.hidden{display:none!important}.review{padding:12px 16px;border:1px solid #dce3ec;border-radius:8px;margin:10px 0}.review.bad{border-left:5px solid var(--red)}.review.good{border-left:5px solid var(--green)}.score{font-size:2rem;font-weight:800;color:var(--navy)}a{color:#125a95}footer{color:#536578;font-size:.9rem;padding:18px 0}@media(max-width:600px){.card{padding:16px}}
+@media print{button,.action{display:none!important}body{background:white}.card{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<header><h1>Authentic 12-Lead ECG Interpretation</h1><p>IWCC Paramedic Academy | Case 1: Normal ECG reference</p></header>
+<main>
+<section class="card">
+<span class="eyebrow">Case 1 of a planned 10</span>
+<h2>Read the tracing before revealing the interpretation</h2>
+<p>This is a real ECG recording from <strong>PhysioNet PTB-XL, record 151</strong>. The dataset assigns it a <strong>NORM</strong> classification. This case teaches a structured approach; exact rate, PR, QRS and QT measurements have not yet been independently verified.</p>
+<div class="notice"><strong>Educational use only.</strong> The source annotation is not a substitute for instructor waveform review. No invented patient symptoms, vitals or ECG interval values are supplied.</div>
+</section>
+<section class="card">
+<h2>12-Lead ECG: Record 151</h2>
+<div class="imagebox"><img class="ecg" src="images/twelve-leads/normal-12-lead-151.png" alt="Twelve-lead ECG from PhysioNet PTB-XL record 151, arranged as twelve lead plots"></div>
+<p class="muted">Look for P waves, R-R regularity, PR and QRS intervals, ST segments, T waves and lead-to-lead patterns. The image is a research waveform plot, not a calibrated standard 12-lead printout.</p>
+</section>
+<section id="quiz" class="card">
+<div class="row"><span class="badge" id="counter">Question 1 of 7</span><span class="badge" id="answered">0 answered</span></div>
+<div class="progress"><div id="fill"></div></div>
+<h2 id="prompt"></h2><div id="options"></div>
+<div id="feedback" class="feedback hidden" aria-live="polite"></div>
+<div class="row"><button class="action" id="submit" type="button">Check answer</button><button class="action gold hidden" id="next" type="button">Next question →</button></div>
+</section>
+<section id="results" class="card hidden" aria-live="polite">
+<h2>Case 1 Debrief</h2><div id="score" class="score"></div><p id="summary"></p><div id="review"></div>
+<div class="row"><button class="action" id="retry" type="button">Retake Case 1</button><button class="action gold" id="print" type="button">Print review</button></div>
+</section>
+<section class="card">
+<h2>Interpretation checklist</h2>
+<ol><li>Verify tracing quality, lead labels, speed and gain.</li><li>Calculate ventricular rate and assess rhythm regularity.</li><li>Identify P waves and P-to-QRS relationship.</li><li>Measure PR, QRS and QT/QTc using a calibrated display.</li><li>Assess QRS axis and morphology.</li><li>Compare ST segments and T waves across anatomically related leads.</li><li>Integrate the ECG with symptoms and serial tracings.</li></ol>
+<h3>Source and attribution</h3>
+<p>Waveform source: Wagner P. et al., <em>PTB-XL, a large publicly available electrocardiography dataset</em>, version 1.0.3, PhysioNet, record 151. <a href="https://physionet.org/content/ptb-xl/1.0.3/" target="_blank" rel="noopener">Dataset and citation</a>. Licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Visualization adapted from recorded waveforms.</p>
+</section>
+<footer><a href="../index.html">← Return to IWCC Paramedic Academy</a> · No score is transmitted or stored as an official course grade.</footer>
+</main>
+<script>
+'use strict';
+const questions=[
+{q:'What is the best first step before interpreting this 12-lead recording?',a:['Identify the file name and assume the diagnosis','Confirm lead labels, tracing quality, recording speed and gain','Diagnose STEMI from one isolated lead','Ignore artifact and begin treatment'],c:1,e:'Technical quality and calibration affect all later rate, interval and ST-segment measurements.'},
+{q:'Which method is most appropriate for determining ventricular rate?',a:['Count P waves in only one lead without checking QRS complexes','Estimate rate from the patient age','Measure R-R intervals using the recording time scale','Assume every normal-labeled ECG is exactly 75 bpm'],c:2,e:'Use the actual time scale and ventricular complexes. The metadata label does not supply an exact heart rate.'},
+{q:'Which finding is essential when deciding whether a rhythm is sinus?',a:['Consistent sinus-appearing P waves preceding QRS complexes with an appropriate relationship','A tall T wave in V2','An ST elevation in one lead','A wide QRS alone'],c:0,e:'Sinus rhythm assessment depends on P-wave morphology, atrial activity and P-to-QRS conduction, not merely rate.'},
+{q:'How should PR and QRS durations be assessed in this image?',a:['Assign typical values without measuring','Read them from the image filename','Measure using a verified time scale or calibrated ECG display','Use the number of visible leads as milliseconds'],c:2,e:'Do not invent interval values. Measure them from a correctly scaled tracing before teaching exact numbers.'},
+{q:'Which lead groups are anatomically useful when screening for regional ST-segment changes?',a:['Inferior II, III, aVF; lateral I, aVL, V5-V6; anterior V1-V4','All leads represent the same region','Only aVR matters','V1 and aVF alone identify every territory'],c:0,e:'Contiguous lead groupings support regional interpretation; always consider reciprocal changes and clinical context.'},
+{q:'How is this PTB-XL recording classified in the supplied metadata?',a:['Confirmed acute inferior STEMI','NORM (normal ECG category)','Ventricular fibrillation','Complete AV block'],c:1,e:'Record 151 has the dataset annotation NORM. That is a source classification, not independent confirmation of every interval or clinical finding.'},
+{q:'What is the safest conclusion from a normal-labeled ECG in a patient with ongoing concerning chest pain?',a:['A normal-labeled tracing excludes acute coronary syndrome','No further evaluation is necessary','Clinical assessment, serial ECGs and appropriate evaluation may still be needed','The patient can always be discharged'],c:2,e:'A single ECG cannot rule out acute coronary syndrome; interpretation must be integrated with the clinical picture.'}
+];
+let at=0,selected=-1,locked=false,correct=0,history=[];
+const $=id=>document.getElementById(id);
+function render(){const q=questions[at];selected=-1;locked=false;$('counter').textContent=`Question ${at+1} of ${questions.length}`;$('answered').textContent=`${history.length} answered`;$('fill').style.width=`${100*history.length/questions.length}%`;$('prompt').textContent=q.q;$('options').replaceChildren();q.a.forEach((text,i)=>{let b=document.createElement('button');b.type='button';b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+text;b.addEventListener('click',()=>{if(locked)return;selected=i;[...$('options').children].forEach((x,j)=>x.classList.toggle('selected',i===j));$('submit').disabled=false});$('options').append(b)});$('submit').disabled=true;$('submit').classList.remove('hidden');$('next').classList.add('hidden');$('feedback').classList.add('hidden')}
+function check(){if(selected<0||locked)return;locked=true;let q=questions[at],ok=selected===q.c;if(ok)correct++;history.push({q:q.q,chosen:q.a[selected],answer:q.a[q.c],ok,why:q.e});[...$('options').children].forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct');else if(i===selected)b.classList.add('incorrect')});$('feedback').textContent=(ok?'Correct. ':'Review this decision. ')+q.e;$('feedback').classList.remove('hidden');$('submit').classList.add('hidden');$('next').classList.remove('hidden');$('next').textContent=at===questions.length-1?'View debrief →':'Next question →';$('answered').textContent=`${history.length} answered`;$('fill').style.width=`${100*history.length/questions.length}%`}
+function finish(){$('quiz').classList.add('hidden');$('results').classList.remove('hidden');const pct=Math.round(100*correct/questions.length);$('score').textContent=`${correct}/${questions.length} (${pct}%)`;$('summary').textContent=pct>=80?'80% practice target met. Review the explanations below.':'Below the 80% practice target. Review the explanations and retry.';$('review').replaceChildren();history.forEach((h,i)=>{let div=document.createElement('div');div.className='review '+(h.ok?'good':'bad');let title=document.createElement('h3');title.textContent=`${i+1}. ${h.ok?'Correct':'Review needed'}`;div.append(title);[h.q,'Your answer: '+h.chosen,'Preferred answer: '+h.answer,h.why].forEach(text=>{let p=document.createElement('p');p.textContent=text;div.append(p)});$('review').append(div)});$('results').scrollIntoView({behavior:'smooth'})}
+$('submit').addEventListener('click',check);$('next').addEventListener('click',()=>{if(at===questions.length-1)finish();else{at++;render()}});$('retry').addEventListener('click',()=>{at=0;selected=-1;locked=false;correct=0;history=[];$('results').classList.add('hidden');$('quiz').classList.remove('hidden');render();$('quiz').scrollIntoView({behavior:'smooth'})});$('print').addEventListener('click',()=>window.print());render();
+</script>
+</body></html>
