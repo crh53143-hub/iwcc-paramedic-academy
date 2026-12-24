@@ -57,6 +57,29 @@ function getSharedScenarioScore() {
     }
 
     return null;
+}function getSharedSTEMIScore() {
+
+    try {
+        const scores = JSON.parse(
+            localStorage.getItem("iwccCardiologyScores") || "{}"
+        );
+
+        const result = scores.stemi;
+
+        if (
+            result &&
+            Number.isFinite(result.score) &&
+            result.score >= 0 &&
+            result.score <= 100
+        ) {
+            return result.score;
+        }
+
+    } catch (error) {
+        console.warn("Unable to read STEMI score.", error);
+    }
+
+    return null;
 }
 const lessons=[['Cardiac Anatomy & Physiology','cardiac-ap.html'],['ECG Basics','ecg-basics.html'],['Sinus Rhythms','sinus-rhythms.html'],['Atrial Rhythms','atrial-rhythms.html'],['Junctional Rhythms','junctional-rhythms.html'],['AV Blocks','av-blocks.html'],['Ventricular Rhythms','ventricular-rhythms.html'],['12-Lead ECG Interpretation','twelve-lead-ecg.html'],['Acute Coronary Syndromes','acute-coronary-syndromes.html']];
 const assessments=[['Rhythm Recognition Trainer','rhythm-library.html'],['STEMI Recognition Trainer','stemi-trainer.html'],['Clinical Scenario Simulator','clinical-scenarios.html'],['50-Question Cardiology Final','final-exam.html']];
