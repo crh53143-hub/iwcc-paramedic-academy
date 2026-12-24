@@ -51,7 +51,17 @@ const questions=[
 {q:'Which finding is essential when deciding whether a rhythm is sinus?',a:['Consistent sinus-appearing P waves preceding QRS complexes with an appropriate relationship','A tall T wave in V2','An ST elevation in one lead','A wide QRS alone'],c:0,e:'Sinus rhythm assessment depends on P-wave morphology, atrial activity and P-to-QRS conduction, not merely rate.'},
 {q:'How should PR and QRS durations be assessed in this image?',a:['Assign typical values without measuring','Read them from the image filename','Measure using a verified time scale or calibrated ECG display','Use the number of visible leads as milliseconds'],c:2,e:'Do not invent interval values. Measure them from a correctly scaled tracing before teaching exact numbers.'},
 {q:'Which lead groups are anatomically useful when screening for regional ST-segment changes?',a:['Inferior II, III, aVF; lateral I, aVL, V5-V6; anterior V1-V4','All leads represent the same region','Only aVR matters','V1 and aVF alone identify every territory'],c:0,e:'Contiguous lead groupings support regional interpretation; always consider reciprocal changes and clinical context.'},
-{q:'How is this PTB-XL recording classified in the supplied metadata?',a:['Confirmed acute inferior STEMI','NORM (normal ECG category)','Ventricular fibrillation','Complete AV block'],c:1,e:'Record 151 has the dataset annotation NORM. That is a source classification, not independent confirmation of every interval or clinical finding.'},
+{
+    q:'Based on your systematic evaluation of the 12-lead ECG, which interpretation is most appropriate?',
+    a:[
+        'Acute inferior STEMI with reciprocal changes',
+        'Normal sinus rhythm without significant acute ST-segment abnormalities',
+        'Ventricular tachycardia',
+        'Third-degree AV block'
+    ],
+    c:1,
+    e:'The tracing is consistent with a normal ECG interpretation. Assess the P-wave-to-QRS relationship, QRS morphology, and ST segments across contiguous leads. No acute ischemic pattern is expected in this reference example.'
+},
 {q:'What is the safest conclusion from a normal-labeled ECG in a patient with ongoing concerning chest pain?',a:['A normal-labeled tracing excludes acute coronary syndrome','No further evaluation is necessary','Clinical assessment, serial ECGs and appropriate evaluation may still be needed','The patient can always be discharged'],c:2,e:'A single ECG cannot rule out acute coronary syndrome; interpretation must be integrated with the clinical picture.'}
 ];
 let at=0,selected=-1,locked=false,correct=0,history=[];
